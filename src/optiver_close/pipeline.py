@@ -65,15 +65,15 @@ def main(argv: Sequence[str] | None = None) -> None:
     print("Base feature count before stock stats:", len(base_feature_cols))
     print("Date range:", feature_df["date_id"].min(), feature_df["date_id"].max())
 
-    folds = make_date_folds(
-        feature_df["date_id"].unique(),
-        n_folds=cfg.n_folds,
-        valid_size=cfg.valid_size,
-        min_train_size=cfg.min_train_size,
-    )
     best_iterations = []
 
     if cfg.run_cv:
+        folds = make_date_folds(
+            feature_df["date_id"].unique(),
+            n_folds=cfg.n_folds,
+            valid_size=cfg.valid_size,
+            min_train_size=cfg.min_train_size,
+        )
         _, best_iterations = train_cv(
             feature_df,
             base_feature_cols,
